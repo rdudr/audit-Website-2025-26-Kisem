@@ -113,7 +113,7 @@ function HeroVideo({ host }: { host: RefObject<HTMLElement | null> }) {
 export function KHero({ rows }: { rows: Row[] }) {
   const host = useRef<HTMLElement>(null);
   const T = totals(rows);
-  const vals = [COUNTS.walkthrough, rows.length, COUNTS.clusters, COUNTS.iga, COUNTS.sessions];
+  const vals = [COUNTS.walkthrough, rows.length, COUNTS.clusters, COUNTS.sessions];
   const pct = pctS(T.in, T.rn);
   return (
     <section id="top" ref={host} style={{ position: 'relative', marginTop: -80, minHeight: 860, color: '#FFFFFF', overflow: 'hidden', isolation: 'isolate', background: '#16132A' }}>
