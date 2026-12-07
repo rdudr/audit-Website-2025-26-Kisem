@@ -136,3 +136,10 @@
 .k .kteam-btn.dark{height:52px;padding:0 22px;font-size:15px;background:rgba(255,255,255,.1);color:#FFFFFF;border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .k .kteam-btn.dark:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5)}
 .k .kteam-btn:focus-visible{outline:2px solid #6D5BD0;outline-offset:2px}
+
+/* Solar map: critical and major faults pulse, as on the inspection dashboard. */
+@keyframes kfault{0%,100%{stroke-opacity:1;fill-opacity:.35}50%{stroke-opacity:.2;fill-opacity:.05}}
+@keyframes kfaultdot{0%,100%{opacity:1}50%{opacity:.3}}
+.k .kfault-blink{animation:kfault 1.6s ease-in-out infinite}
+.k .kfault-blink-dot{animation:kfaultdot 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.k .kfault-blink,.k .kfault-blink-dot{animation:none}}
