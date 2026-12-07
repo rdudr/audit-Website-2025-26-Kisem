@@ -15,6 +15,7 @@ import { KImpact, KJourney } from './k/KNumbers';
 import { KAudits } from './k/KAudits';
 import { KMap, KSectors } from './k/KMap';
 import { KField, KInstruments } from './k/KWork';
+import { KSolar } from './k/KSolar';
 // "What an audit covers" stays the previous section: plant tour with its points on each photo,
 // diagnostics, energy flow, stages and the 17 areas.
 import ScopeSection from './ScopeSection';
@@ -80,6 +81,7 @@ export default function PublicSite({ state, loginOpen, setLoginOpen, signingIn }
           <ScopeSection rows={rows} />
           <KInstruments />
           <KField />
+          <KSolar />
           <KBreak n="05" label="The people" color="#15803D" />
           <KTeam />
           <KApply session={session} />

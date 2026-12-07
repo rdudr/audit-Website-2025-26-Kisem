@@ -33,12 +33,15 @@ export function KTeam() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <h3 style={{ margin: 0, fontSize: 24, fontWeight: 700, letterSpacing: '-.02em' }}>Awards and recognition</h3>
           <div className="awardgrid" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr', gap: 14 }}>
-            <article style={{ borderRadius: 28, padding: 26, background: 'radial-gradient(100% 80% at 90% 0%, rgba(252,211,77,.28), rgba(22,19,42,0) 60%), #16132A', color: '#FFFFFF', display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <article style={{ borderRadius: 28, overflow: 'hidden', background: 'radial-gradient(100% 80% at 90% 0%, rgba(252,211,77,.28), rgba(22,19,42,0) 60%), #16132A', color: '#FFFFFF', display: 'flex', flexDirection: 'column' }}>
+              <div className="zoom" style={{ aspectRatio: '4 / 3', overflow: 'hidden' }}><img className="ph" src="/events/seem-2026.webp" alt="The IIT Gandhinagar energy audit team receiving the SEEM Star Performance Award for Energy Audit Firm on stage in New Delhi" loading="lazy" /></div>
+              <div style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span style={{ width: 52, height: 52, borderRadius: 16, background: 'linear-gradient(145deg, #FCD34D, #B45309)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" /></svg></span><span style={{ fontSize: 12, fontWeight: 800, letterSpacing: '.08em', color: '#FCD34D' }}>NATIONAL AWARD · 2026</span></span>
               <span style={{ fontSize: 13, color: '#C9C5D6' }}>SEEM Awards 2026 · National Energy Management Awards</span>
-              <h4 style={{ margin: 0, fontSize: 26, lineHeight: 1.15, fontWeight: 700, letterSpacing: '-.02em' }}>Best Performance Award, Energy Audit Firm</h4>
-              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: '#DDDAE6' }}>The Energy Assessment Cell, IIT Gandhinagar (KISEM) has been selected for the SEEM National Energy Management Awards 2026 by the Society of Energy Engineers and Managers, chosen by the national jury from nearly two hundred nominations across sectors.</p>
-              <span style={{ fontSize: 13, color: '#FCD34D', fontWeight: 600, marginTop: 'auto' }}>Ceremony 3–4 December 2026 · Dr. Ambedkar International Convention Centre, New Delhi</span>
+              <h4 style={{ margin: 0, fontSize: 26, lineHeight: 1.15, fontWeight: 700, letterSpacing: '-.02em' }}>Star Performance Award, Energy Audit Firm</h4>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: '#DDDAE6' }}>The Energy Assessment Cell, IIT Gandhinagar (KISEM) received the Star Performance Award in the Energy Audit Firm category at the SEEM National Energy Management Awards 2026, given by the Society of Energy Engineers and Managers. The national jury chose it from nearly two hundred nominations across sectors.</p>
+              <span style={{ fontSize: 13, color: '#FCD34D', fontWeight: 600, marginTop: 'auto' }}>Received December 2026 · Dr. Ambedkar International Convention Centre, New Delhi</span>
+              </div>
             </article>
             {AWARDS.map(([img, alt, kicker, t, s]: string[]) => {
               const [place, date, prize] = kicker.split(' · ');
