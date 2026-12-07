@@ -4,7 +4,7 @@
 .k a{color:inherit}
 .k a:focus-visible,.k button:focus-visible,.k input:focus-visible,.k select:focus-visible{outline:2px solid #6D5BD0;outline-offset:3px;border-radius:10px}
 .k .n{font-variant-numeric:tabular-nums}
-.k .wrap{max-width:1180px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.k .wrap{max-width:clamp(1180px, 88vw, 1680px);margin:0 auto;padding:0 24px;box-sizing:border-box}
 .k .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6D5BD0}
 .k .h2{margin:0;font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
 .k .lede{margin:0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--sub);text-wrap:pretty}
