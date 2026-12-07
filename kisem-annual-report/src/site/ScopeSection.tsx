@@ -202,7 +202,7 @@ export default function ScopeSection({ rows }: { rows: Row[] }) {
         {/* how an audit runs */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           {h3('How an audit runs', 'Four stages, one team, one report')}
-          <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: L.stepsCols, gap: L.stepGap }}>
+          <ol className="hsnap" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: L.stepsCols, gap: L.stepGap }}>
             {STEPS.map((s, k) => (
               <li key={s.title} className="rd-step" style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 12, padding: 22, borderRadius: 18, background: '#FFFFFF', border: '1px solid #E7E5EE', minWidth: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -264,7 +264,7 @@ export default function ScopeSection({ rows }: { rows: Row[] }) {
             </div>
           )}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: D ? 'repeat(4, minmax(0, 1fr))' : T ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)', gap: 12 }}>
+        <div className="hsnap" style={{ display: 'grid', gridTemplateColumns: D ? 'repeat(4, minmax(0, 1fr))' : T ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)', gap: 12 }}>
           {AREAS.filter(a => active === 'all' || a.fam === active).map(a => {
             const f = FAM[a.fam];
             return (

@@ -19,10 +19,10 @@ export function KTeam() {
         {TEAM.map(([label, ppl]: [string, string[][]]) => (
           <div key={label} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <h3 style={{ margin: 0, fontSize: 17, fontWeight: 700, color: 'var(--sub)' }}>{label} <span className="n" style={{ fontWeight: 500, color: 'var(--mute)' }}>· {ppl.length} people</span></h3>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(150px, 100%), 1fr))', gap: 14 }}>
+            <div className={ppl.length <= 4 ? 'teamgrid wide' : 'teamgrid'}>
               {ppl.map(([role, name, title, email, ph]) => (
-                <article key={name} className="press" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <div style={{ aspectRatio: '4 / 5', borderRadius: 22, overflow: 'hidden', background: '#ECEAF2' }}><img className="ph" src={`/team/${ph}.webp`} alt={name} loading="lazy" style={{ objectPosition: 'center 25%' }} /></div>
+                <article key={name} className="press teamcard">
+                  <div className="teamph"><img className="ph" src={`/team/${ph}.webp`} alt={name} loading="lazy" style={{ objectPosition: 'center 25%' }} /></div>
                   <span style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '0 2px', minWidth: 0 }}><span style={{ fontSize: 11, fontWeight: 800, letterSpacing: '.07em', textTransform: 'uppercase', color: '#6D5BD0' }}>{role}</span><span style={{ fontSize: 16, fontWeight: 700 }}>{name}</span><span style={{ fontSize: 13, color: 'var(--sub)' }}>{title}</span><a href={'mailto:' + email} style={{ fontSize: 13, color: '#6D5BD0', textDecoration: 'none', wordBreak: 'break-all', paddingTop: 2 }}>{email}</a></span>
                 </article>
               ))}
@@ -79,7 +79,7 @@ export function KTeam() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <h3 style={{ margin: 0, fontSize: 24, fontWeight: 700, letterSpacing: '-.02em' }}>Partners</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: 12 }}>
+          <div className="two-sm" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: 12 }}>
             {PARTNERS.map(([name, role, logo]: string[]) => (
               <div key={name} className="card" style={{ padding: '16px 18px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 12 }}>
                 <span style={{ width: '100%', height: 56, display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexShrink: 0, borderRadius: 12, background: 'transparent', color: '#FFFFFF', fontSize: 13, fontWeight: 800 }}>{logo ? <img src={logo} alt="" style={{ maxWidth: '100%', maxHeight: 56, objectFit: 'contain' }} /> : <span style={{ width: 72, height: 48, borderRadius: 12, background: '#2B2644', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>MSME</span>}</span>
@@ -238,7 +238,7 @@ export function KFooter({ session }: { session: Session | null }) {
               </span>
             </div>
           )}
-          <div style={{ flex: '2 1 420px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(150px, 100%), 1fr))', gap: '28px 32px' }}>
+          <div className="two-sm" style={{ flex: '2 1 420px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(150px, 100%), 1fr))', gap: '28px 32px' }}>
             {FOOT.map(([t, links]) => (
               <nav key={t} aria-label={t} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 <span style={{ fontSize: 15, fontWeight: 600, paddingBottom: 4 }}>{t}</span>

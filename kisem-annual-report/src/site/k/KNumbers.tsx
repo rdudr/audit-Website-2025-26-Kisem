@@ -33,7 +33,7 @@ export function KImpact({ rows, onStatus }: { rows: Row[]; onStatus: (s: Status)
           <PaintH2 text="Recommended, and *actually *achieved" />
           <p className="lede kin" style={dly(3)}>Every audit recommends energy conservation measures (ECMs). About 3 months after the report a separate team verifies what the plant implemented, and about 6 months after it we do a post assessment.</p>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: 14 }}>
+        <div className="hsnap" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: 14 }}>
           {pairs.map((k, i) => (
             <article key={k.label} className="tile press kin" style={{ ...dly(i), padding: 24, display: 'flex', flexDirection: 'column', gap: 18 }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14, fontWeight: 600, color: 'var(--sub)' }}><span style={{ width: 34, height: 34, borderRadius: 11, background: '#0B0A14', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={k.d} /></svg></span>{k.label}</span>
@@ -55,14 +55,14 @@ export function KImpact({ rows, onStatus }: { rows: Row[]; onStatus: (s: Status)
           <div role="img" className="kwipe" aria-label={statusBar.map(s => s.n + ' ' + s.label).join(', ')} style={{ display: 'flex', height: 16, borderRadius: 999, overflow: 'hidden', gap: 2 }}>
             {statusBar.filter(s => s.n).map(s => <span key={s.label} title={`${s.label}: ${s.n}`} style={{ flex: s.n, background: s.c }} />)}
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: 12 }}>
+          <div className="two-sm" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: 12 }}>
             {statusBar.map(s => (
               <button key={s.label} type="button" onClick={() => onStatus(s.label)} className="press" style={{ textAlign: 'left', border: '1px solid var(--line)', background: '#FFFFFF', borderRadius: 16, padding: '12px 14px', font: 'inherit', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 12 }}>
                 <span style={{ width: 10, height: 10, borderRadius: '50%', background: s.c, flexShrink: 0 }} /><span className="n kcount" style={{ fontSize: 22, fontWeight: 700 }}>{s.n}</span><span style={{ fontSize: 13, color: 'var(--sub)', lineHeight: 1.3 }}>{s.label}</span>
               </button>
             ))}
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 12 }}>
+          <div className="hsnap" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 12 }}>
             {checks.map(c => (
               <div key={c.label} className="tile" style={{ padding: '18px 20px', display: 'flex', gap: 16, alignItems: 'center' }}>
                 <svg width="58" height="58" viewBox="0 0 36 36" aria-hidden="true" style={{ flexShrink: 0 }}><circle cx="18" cy="18" r="15" fill="none" stroke="#DCD8EA" strokeWidth="4" /><circle className="kring" cx="18" cy="18" r="15" fill="none" stroke={c.col} strokeWidth="4" strokeLinecap="round" strokeDasharray={(R.length ? (100 * c.n / R.length) * 0.942 : 0).toFixed(1) + ' 100'} transform="rotate(-90 18 18)" /></svg>
@@ -106,7 +106,7 @@ export function KJourney({ rows }: { rows: Row[] }) {
             {([['ecm', 'Audits & ECMs'], ['save', 'Energy savings'], ['co2', 'CO₂ reduction'], ['impl', 'Implementation']] as [Metric, string][]).map(([k, l]) => <button key={k} type="button" onClick={() => setMetric(k)} aria-pressed={metric === k}>{l}</button>)}
           </div>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(170px, 100%), 1fr))', gap: 12 }}>
+        <div className="two-sm" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(170px, 100%), 1fr))', gap: 12 }}>
           {Y.map((y, i) => (
             <div key={y.fy} className="tile kin" style={{ ...dly(i), padding: 18, display: 'flex', flexDirection: 'column', gap: 6 }}><span style={{ fontSize: 13, fontWeight: 600, color: '#6D5BD0' }}>{fyL(y.fy)}</span><span className="n" style={{ fontSize: 30, fontWeight: 700, letterSpacing: '-.03em' }}>{y.n} <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--sub)' }}>audits</span></span><span className="n" style={{ fontSize: 13, color: 'var(--sub)' }}>{y.rn} ECMs · {cr(y.ri)} identified</span></div>
           ))}

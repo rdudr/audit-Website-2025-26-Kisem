@@ -153,7 +153,7 @@ export function KHero({ rows }: { rows: Row[] }) {
             </div>
           </aside>
         </div>
-        <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(190px, 100%), 1fr))', gap: 12 }}>
+        <dl className="two-sm" style={{ margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(190px, 100%), 1fr))', gap: 12 }}>
           {STATS.map(([label, tag, note, d, d2]: string[], i: number) => (
             <div key={label} className="press" style={{ borderRadius: 22, padding: 18, background: 'linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.04))', border: '1px solid rgba(255,255,255,.16)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', display: 'flex', flexDirection: 'column', gap: 12 }}>
               <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

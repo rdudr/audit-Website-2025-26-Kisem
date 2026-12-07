@@ -77,7 +77,7 @@ export function KScope({ rows }: { rows: Row[] }) {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 14 }}>
+        <div className="hsnap" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 14 }}>
           {flow.map(f => (
             <div key={f.k} style={{ borderRadius: 24, padding: 22, background: f.bg, color: f.fg, display: 'flex', flexDirection: 'column', gap: 10 }}>
               <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: f.kc }}>{f.k}</span>
@@ -90,7 +90,7 @@ export function KScope({ rows }: { rows: Row[] }) {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <h3 style={{ margin: 0, fontSize: 24, fontWeight: 700, letterSpacing: '-.02em' }}>How an audit runs <span style={{ color: 'var(--mute)', fontWeight: 600 }}>· four stages, one team, one report</span></h3>
-          <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: 12 }}>
+          <ol className="hsnap" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: 12 }}>
             {STAGES.map(([n, tt, s]) => (
               <li key={n} className="tile" style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <span className="n" style={{ fontSize: 12, fontWeight: 700, color: '#6D5BD0' }}>STAGE {n}</span>
@@ -108,7 +108,7 @@ export function KScope({ rows }: { rows: Row[] }) {
               {fams.map(([k, l, n]) => <button key={k} type="button" onClick={() => setFam(k)} aria-pressed={fam === k}>{l} <span className="n" style={{ opacity: 0.55 }}>{n}</span></button>)}
             </div>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))', gap: 14 }}>
+          <div className="hsnap" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))', gap: 14 }}>
             {cards.map(f => (
               <article key={f[0]} className="card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
                 <div className="zoom" style={{ position: 'relative', aspectRatio: '16 / 7', overflow: 'hidden', background: f[3] }}><img className="ph" src={f[5]} alt={f[6]} loading="lazy" /><span style={{ position: 'absolute', left: 14, bottom: 12, height: 28, padding: '0 12px', borderRadius: 999, background: f[2], color: '#FFFFFF', fontSize: 12, fontWeight: 700, display: 'inline-flex', alignItems: 'center' }}>{f[1]} · {f[8].length} areas</span></div>
@@ -140,7 +140,7 @@ export function KInstruments() {
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}><span className="pill" style={{ height: 36, background: 'var(--wash)', fontSize: 13, cursor: 'default' }}>{INSTR.length} instrument classes</span><span className="pill" style={{ height: 36, background: 'var(--wash)', fontSize: 13, cursor: 'default' }}>IEC 61000-4-30 Class A</span></div>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(330px, 100%), 1fr))', gap: 14 }}>
+        <div className="hsnap" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(330px, 100%), 1fr))', gap: 14 }}>
           {INSTR.map(([img, alt, name, models, what]: string[], i: number) => (
             <article key={name} className="card press zoom" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
               <div style={{ aspectRatio: '16 / 10', background: '#FFFFFF', overflow: 'hidden', borderBottom: '1px solid var(--line)', position: 'relative' }}><img src={img} alt={alt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: 16, boxSizing: 'border-box' }} /><span className="n" style={{ position: 'absolute', left: 14, top: 14, fontSize: 13, fontWeight: 800, color: '#6D5BD0' }}>{String(i + 1).padStart(2, '0')}</span></div>

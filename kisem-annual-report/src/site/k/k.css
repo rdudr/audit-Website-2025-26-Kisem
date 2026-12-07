@@ -143,3 +143,22 @@
 .k .kfault-blink{animation:kfault 1.6s ease-in-out infinite}
 .k .kfault-blink-dot{animation:kfaultdot 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.k .kfault-blink,.k .kfault-blink-dot{animation:none}}
+
+/* Team cards: fill the row at every width, no empty tracks */
+.k .teamgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr))}
+.k .teamgrid.wide{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.k .teamcard{display:flex;flex-direction:column;gap:10px;min-width:0;background:#FFFFFF;border:1px solid #ECEAF2;border-radius:22px;padding:8px 8px 14px}
+.k .teamph{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#ECEAF2}
+.k .teamgrid.wide .teamcard{flex-direction:row;align-items:center;gap:14px;padding:8px 14px 8px 8px}
+.k .teamgrid.wide .teamph{width:112px;flex-shrink:0}
+@media (max-width:560px){.k .teamgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.k .teamgrid.wide{grid-template-columns:1fr}.k .teamgrid.wide .teamph{width:96px}}
+
+/* Phones: long card lists become a swipeable row instead of a very long stack */
+@media (max-width:560px){.k .hsnap{grid-template-columns:none !important;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scroll-padding:0 16px;scrollbar-width:none}.k .hsnap::-webkit-scrollbar{display:none}.k .hsnap > *{scroll-snap-align:start}}
+@media (max-width:560px){.k .two-sm{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media (max-width:560px){
+.k .mosaic{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-auto-rows:170px !important;gap:8px !important}
+.k .mosaic figure{border-radius:16px !important}.k .mosaic figcaption{padding:28px 10px 8px !important}.k .mosaic figcaption span:last-child{display:none}
+.k .awardgrid{grid-template-columns:none !important;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+.k .awardgrid > *{scroll-snap-align:start}
+}
