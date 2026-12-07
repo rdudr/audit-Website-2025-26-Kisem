@@ -41,9 +41,14 @@ export default function SolarMap({ layer, show }: { layer: 'thermal' | 'visual';
       cooperativeGestures
     >
       <NavigationControl position="top-right" showCompass={false} />
-      <Source key={layer} id="drone" type="image" url={`/solar/${layer}-map.webp`} coordinates={[[w, n], [e, n], [e, s], [w, s]]}>
-        <Layer id="drone" type="raster" paint={{ 'raster-opacity': layer === 'thermal' ? 0.9 : 1 }} />
-      </Source>
+      {(['thermal', 'visual'] as const).map(l => {
+        const [[bs, bw], [bn, be]] = BOUNDS[l];
+        return (
+          <Source key={l} id={`drone-${l}`} type="image" url={`/solar/${l}-map.webp`} coordinates={[[bw, bn], [be, bn], [be, bs], [bw, bs]]}>
+            <Layer id={`drone-${l}`} type="raster" paint={{ 'raster-opacity': l === layer ? (l === 'thermal' ? 0.9 : 1) : 0 }} />
+          </Source>
+        );
+      })}
       <Source id="faults" type="geojson" data={faults}>
         <Layer id="faults-fill" type="fill" paint={{ 'fill-color': ['get', 'color'], 'fill-opacity': ['case', ['<', ['get', 'sev'], 2], on ? 0.4 : 0.05, 0.3] }} />
         <Layer id="faults-line" type="line" paint={{ 'line-color': ['get', 'color'], 'line-width': ['case', ['<', ['get', 'sev'], 2], on ? 3 : 1, 1.5], 'line-opacity': ['case', ['<', ['get', 'sev'], 2], on ? 1 : 0.25, 0.9] }} />
