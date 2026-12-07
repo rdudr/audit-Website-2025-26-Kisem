@@ -33,8 +33,7 @@ const FINDS: [string, string][] = [
   ['Ten modules are producing nothing', 'They run uniformly warm with no output. An electrical check of connectors, string fuses and inverter inputs brings them back at little cost.'],
   ['62 modules carry a fire risk', 'Hotspots reach 95 °C, up to 44 °C above healthy cells next to them. These modules are to be isolated and replaced first.'],
   ['Most loss comes from hotspots', 'Multiple-cell hotspots make up about two-thirds of the faulty modules and most of the lost kilowatts.'],
-  ['Cleaning and vegetation pay back fast', 'Soiling and shading hotspots need no new hardware: a cleaning cycle and clearing grass and shadows recover the output.'],
-  ['PID shows along whole strings', 'Grounding and string polarity are to be checked, with anti-PID measures where the pattern repeats.'],
+  ['Cleaning and shade clearing pay back fast', 'Soiling and shading need no new hardware. PID strings need a grounding check.'],
 ];
 
 export function KSolar() {
@@ -43,7 +42,7 @@ export function KSolar() {
   const total = SEV.reduce((a, s) => a + s[1], 0);
   return (
     <section id="solar" className="sec">
-      <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+      <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 20, flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 720 }}>
             <span className="eyebrow">Project · Drone inspection</span>
@@ -71,10 +70,10 @@ export function KSolar() {
                 {(['thermal', 'visual'] as const).map(l => <button key={l} type="button" aria-pressed={layer === l} onClick={() => setLayer(l)} style={{ height: 34, padding: '0 14px', borderRadius: 999, border: `1px solid ${layer === l ? '#FFFFFF' : 'rgba(255,255,255,.2)'}`, background: layer === l ? '#FFFFFF' : 'transparent', color: layer === l ? '#12101F' : '#DDDAE6', font: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>{l === 'thermal' ? 'Thermal' : 'Visual'}</button>)}
               </div>
             </div>
-            <div style={{ position: 'relative', aspectRatio: '2600 / 2309', borderRadius: 18, overflow: 'hidden', background: '#1E1A33' }}>
+            <div style={{ position: 'relative', height: 'clamp(220px, 30vw, 360px)', borderRadius: 18, overflow: 'hidden', background: '#1E1A33' }}>
               {(['thermal', 'visual'] as const).map(l => <img key={l} src={`/solar/${l}-map.webp`} alt={l === layer ? (l === 'thermal' ? 'Thermal map of the solar plant: warmer modules show orange' : 'Visual map of the solar plant from the drone') : ''} aria-hidden={l !== layer} loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', opacity: l === layer ? 1 : 0, transition: 'opacity .4s ease' }} />)}
             </div>
-            <span style={{ fontSize: 13, color: '#8E88A8' }}>Stitched from hundreds of drone frames. In thermal, bright orange cells are running hotter than the modules around them.</span>
+            
           </div>
 
           <div style={{ flex: '1 1 340px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -86,21 +85,20 @@ export function KSolar() {
               </div>
             </div>
             <figure style={{ margin: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-              <div style={{ aspectRatio: '4 / 5', borderRadius: 16, overflow: 'hidden', background: '#1E1A33' }}><img className="ph" src="/solar/hotspot-visual.jpg" alt="Drone photo of a module row with the faulty module marked" loading="lazy" /></div>
-              <div style={{ aspectRatio: '4 / 5', borderRadius: 16, overflow: 'hidden', background: '#1E1A33' }}><img className="ph" src="/solar/hotspot-thermal.jpg" alt="Thermal image of the same module: four hot regions, 90 °C against 50 °C for healthy cells" loading="lazy" style={{ objectPosition: 'center 85%' }} /></div>
+              <div style={{ aspectRatio: '4 / 3', borderRadius: 16, overflow: 'hidden', background: '#1E1A33' }}><img className="ph" src="/solar/hotspot-visual.jpg" alt="Drone photo of a module row with the faulty module marked" loading="lazy" /></div>
+              <div style={{ aspectRatio: '4 / 3', borderRadius: 16, overflow: 'hidden', background: '#1E1A33' }}><img className="ph" src="/solar/hotspot-thermal.jpg" alt="Thermal image of the same module: four hot regions, 90 °C against 50 °C for healthy cells" loading="lazy" style={{ objectPosition: 'center 85%' }} /></div>
               <figcaption style={{ gridColumn: 'span 2', fontSize: 13, color: 'var(--sub)' }}>The same module in visual and thermal: it looks normal to the eye, but four cells run at 90 °C, 40 °C above the healthy cells beside them.</figcaption>
             </figure>
           </div>
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
-          <div className="tile" style={{ flex: '1 1 460px', minWidth: 0, padding: 22, display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <h3 style={{ margin: 0, fontSize: 22, fontWeight: 700, letterSpacing: '-.02em' }}>What was found, by kind of fault</h3>
-            {DEFECTS.map(([k, n, s]) => (
+          <div className="tile" style={{ flex: '1 1 460px', minWidth: 0, padding: 22, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(200px, 100%), 1fr))', gap: '8px 18px', alignContent: 'start' }}>
+            <h3 style={{ margin: 0, fontSize: 22, fontWeight: 700, letterSpacing: '-.02em', gridColumn: '1 / -1' }}>What was found, by kind of fault</h3>
+            {DEFECTS.map(([k, n]) => (
               <div key={k} style={{ display: 'flex', flexDirection: 'column', gap: 4, paddingTop: 8, borderTop: '1px solid var(--line)' }}>
                 <span style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: 15, fontWeight: 600 }}>{k}<span className="n">{n}</span></span>
                 <span style={{ height: 6, borderRadius: 999, background: 'var(--wash)', overflow: 'hidden' }}><span style={{ display: 'block', height: '100%', width: `${(100 * n) / maxD}%`, background: '#D67800', borderRadius: 999 }} /></span>
-                <span style={{ fontSize: 13, color: 'var(--sub)' }}>{s}</span>
               </div>
             ))}
           </div>
@@ -110,7 +108,7 @@ export function KSolar() {
               {FINDS.map(([t, s], i) => (
                 <li key={t} style={{ display: 'flex', gap: 12 }}>
                   <span className="n" style={{ fontSize: 13, fontWeight: 800, color: '#0B7A45', minWidth: 22 }}>{String(i + 1).padStart(2, '0')}</span>
-                  <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}><span style={{ fontSize: 15, fontWeight: 700 }}>{t}</span><span style={{ fontSize: 14, lineHeight: 1.5, opacity: 0.85 }}>{s}</span></span>
+                  <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}><span style={{ fontSize: 15, fontWeight: 700 }}>{t}</span><span style={{ fontSize: 13, lineHeight: 1.45, opacity: 0.85 }}>{s}</span></span>
                 </li>
               ))}
             </ol>
