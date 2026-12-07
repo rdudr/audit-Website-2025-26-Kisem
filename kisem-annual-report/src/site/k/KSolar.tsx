@@ -1,11 +1,9 @@
 // Drone thermal inspection of a ground-mounted solar PV plant (19 Nov 2026), shown as one compact
 // card: the plant map on the left, the figures and findings on the right. The plant is not named.
-import { useState } from 'react';
-import FAULTS from './solar-faults.json';
+import { lazy, Suspense, useState } from 'react';
 
-// Each fault: [severity 0-3, name index, thermal x y w h, visual x y w h] on a 1000 x 1000 grid of its map.
-const SEVC = ['#EF4444', '#F97316', '#FACC15', '#38BDF8'];
-const SIZE = { thermal: '2600 / 2309', visual: '2600 / 2225' };
+// The satellite map (MapLibre) loads only when the section is reached.
+const SolarMap = lazy(() => import('./SolarMap'));
 
 const KPI: [string, string][] = [
   ['5.01 MWp', '9,284 modules'],
@@ -42,25 +40,16 @@ export function KSolar() {
       <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, maxWidth: 720 }}>
           <span className="eyebrow">Project · Drone inspection</span>
-          <h2 className="h2">A 5 MW solar plant, checked from the air</h2>
+          <h2 className="h2">A 5 MW solar plant in Bhavnagar, checked from the air</h2>
         </div>
 
         <article style={{ borderRadius: 28, background: 'radial-gradient(90% 70% at 100% 0%, rgba(214,120,0,.22), rgba(18,16,31,0) 60%), #12101F', color: '#FFFFFF', padding: 16, display: 'flex', flexWrap: 'wrap', gap: 16 }}>
-          <div style={{ flex: '1 1 380px', minWidth: 0, position: 'relative', minHeight: 300, borderRadius: 20, overflow: 'hidden', background: '#0B0A14', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <div style={{ position: 'relative', width: '100%', aspectRatio: SIZE[layer] }}>
-              <img src={`/solar/${layer}-map.webp`} alt={layer === 'thermal' ? 'Thermal map of the solar plant with faulty modules marked' : 'Drone photo map of the solar plant with faulty modules marked'} loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
-              <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
-                {(FAULTS.rows as number[][]).filter(r => show[r[0]]).map((r, i) => {
-                  const o = layer === 'thermal' ? 2 : 6;
-                  const pad = 3;
-                  return <rect key={i} className={r[0] < 2 ? 'kfault-blink' : undefined} x={r[o] - pad} y={r[o + 1] - pad} width={r[o + 2] + 2 * pad} height={r[o + 3] + 2 * pad} rx={2} fill={SEVC[r[0]]} fillOpacity={0.25} stroke={SEVC[r[0]]} strokeWidth={r[0] < 2 ? 3 : 2} vectorEffect="non-scaling-stroke" style={{ animationDelay: `${(i % 7) * 0.2}s` }}><title>{FAULTS.names[r[1]]}</title></rect>;
-                })}
-              </svg>
+          <div style={{ flex: '1 1 380px', minWidth: 0, position: 'relative', minHeight: 'clamp(320px, 38vw, 460px)', borderRadius: 20, overflow: 'hidden', background: '#0B0A14' }}>
+            <Suspense fallback={null}><SolarMap layer={layer} show={show} /></Suspense>
+            <div role="group" aria-label="Map layer" style={{ position: 'absolute', left: 12, top: 12, zIndex: 2, display: 'flex', gap: 4, padding: 4, borderRadius: 999, background: 'rgba(18,16,31,.72)', backdropFilter: 'blur(8px)' }}>
+              {(['thermal', 'visual'] as const).map(l => <button key={l} type="button" aria-pressed={layer === l} onClick={() => setLayer(l)} style={{ height: 30, padding: '0 12px', borderRadius: 999, border: 0, background: layer === l ? '#FFFFFF' : 'transparent', color: layer === l ? '#12101F' : '#DDDAE6', font: 'inherit', fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}>{l === 'thermal' ? 'Thermal' : 'Satellite'}</button>)}
             </div>
-            <div role="group" aria-label="Map layer" style={{ position: 'absolute', left: 12, top: 12, display: 'flex', gap: 4, padding: 4, borderRadius: 999, background: 'rgba(18,16,31,.72)', backdropFilter: 'blur(8px)' }}>
-              {(['thermal', 'visual'] as const).map(l => <button key={l} type="button" aria-pressed={layer === l} onClick={() => setLayer(l)} style={{ height: 30, padding: '0 12px', borderRadius: 999, border: 0, background: layer === l ? '#FFFFFF' : 'transparent', color: layer === l ? '#12101F' : '#DDDAE6', font: 'inherit', fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}>{l === 'thermal' ? 'Thermal' : 'Visual'}</button>)}
-            </div>
-            <span style={{ position: 'absolute', left: 12, bottom: 12, height: 28, padding: '0 12px', borderRadius: 999, background: 'rgba(18,16,31,.72)', fontSize: 12, fontWeight: 600, display: 'inline-flex', alignItems: 'center' }}>Saurashtra, Gujarat · flown 19 Nov 2026</span>
+            <span style={{ position: 'absolute', left: 12, bottom: 28, zIndex: 2, height: 28, padding: '0 12px', borderRadius: 999, background: 'rgba(18,16,31,.72)', fontSize: 12, fontWeight: 600, display: 'inline-flex', alignItems: 'center' }}>Vallabhipur, Bhavnagar district · flown 19 Nov 2026</span>
           </div>
 
           <div style={{ flex: '1.3 1 420px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 14, padding: '6px 4px' }}>
