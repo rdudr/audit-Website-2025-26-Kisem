@@ -142,7 +142,7 @@ export function KApply({ session }: { session: Session | null }) {
                 ))}
               </ul>
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-                <a className="btnd lg light" href={APPLY_URL} target="_blank" rel="noopener">Apply for an audit<Dot /></a>
+                <a className="btnd lg light" href={APPLY_URL}>Apply for an audit<Dot /></a>
                 {session && <KReport session={session} tone="dark" />}
               </div>
             </div>

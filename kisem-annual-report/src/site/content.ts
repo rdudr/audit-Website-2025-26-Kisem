@@ -1,6 +1,10 @@
 // Fixed page content: scope, instruments, team and partners.
 
-export const APPLY_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfeadTKCwRTvHE4xfaucn2SZ8SN00jFp-2lOI_qiD4C9Jfziw/viewform';
+// "Apply for an audit" goes to the site's own form page (src/apply), which writes to the KISEM
+// response sheet through a Google Apps Script web app. APPLY_ENDPOINT is that web app's /exec URL;
+// it must also be in connect-src of the site policy (fox-console deploy/site-csp.mjs).
+export const APPLY_URL = '/apply';
+export const APPLY_ENDPOINT = 'https://script.google.com/macros/s/AKfycby39g-OqV6WB--GyOAfA0PJFUC70cdBsvK5g_s1J7NH572c84wk3fpQcyvexSUlvKiu7Q/exec';
 // Awareness sessions held under the programme (not in the master sheet).
 export const WORKSHOPS_CONDUCTED = 45;
 export const CONTACT = {

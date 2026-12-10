@@ -191,7 +191,7 @@ export default function PeopleSection({ session }: { session: Session | null }) 
               ))}
             </div>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', paddingTop: 6 }}>
-              <a className="rd-white" href={APPLY_URL} target="_blank" rel="noopener" style={{ height: 52, padding: '0 22px', borderRadius: 14, background: '#FFFFFF', color: '#0F0D1A', textDecoration: 'none', fontSize: 15, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 10 }}>Apply for an audit<Svg d={ARROW} size={17} stroke="currentColor" w={2.2} /></a>
+              <a className="rd-white" href={APPLY_URL} style={{ height: 52, padding: '0 22px', borderRadius: 14, background: '#FFFFFF', color: '#0F0D1A', textDecoration: 'none', fontSize: 15, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 10 }}>Apply for an audit<Svg d={ARROW} size={17} stroke="currentColor" w={2.2} /></a>
               {session && <ReportButton session={session} />}
             </div>
           </div>
@@ -230,7 +230,7 @@ export function SiteFooter({ session }: { session: Session | null }) {
         <nav aria-label="Footer: programme" style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 14 }}>
           <b style={{ fontSize: 12, letterSpacing: '.1em', textTransform: 'uppercase', color: '#6B6880' }}>Programme</b>
           <a className="navl" href="#team" style={link}>Team</a><a className="navl" href="#events" style={link}>Events</a><a className="navl" href="#contact" style={link}>Contact</a>
-          <a className="navl" href={APPLY_URL} target="_blank" rel="noopener" style={link}>Apply for an audit</a>
+          <a className="navl" href={APPLY_URL} style={link}>Apply for an audit</a>
           {session && <a className="navl" href={CONSOLE_URL} style={link}>FOX Console</a>}
           {session && <a className="navl" href={`${CONSOLE_URL}/apps/`} style={link}>Field apps</a>}
         </nav>

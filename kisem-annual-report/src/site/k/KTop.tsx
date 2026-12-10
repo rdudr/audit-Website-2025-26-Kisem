@@ -50,7 +50,7 @@ export function KNav({ signed, signLabel, onSign, teamBar }: { signed: boolean; 
         </div>
         <span style={{ flex: 1 }} />
         <button type="button" className="klogin hide-sm" onClick={onSign}>{signLabel}</button>
-        <span className="navcta hide-sm"><a className="btnd" href={APPLY_URL} target="_blank" rel="noopener" style={{ width: 168 }}><span className="lbl">Apply for an audit</span><Dot /></a></span>
+        <span className="navcta hide-sm"><a className="btnd" href={APPLY_URL} style={{ width: 168 }}><span className="lbl">Apply for an audit</span><Dot /></a></span>
         <button type="button" className="menubtn" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="kmenu" aria-label="Menu"
           style={{ width: 44, height: 44, border: 0, borderRadius: 999, background: 'rgba(11,10,20,.06)', cursor: 'pointer', alignItems: 'center', justifyContent: 'center', marginLeft: 6 }}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d={menu ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} /></svg>
@@ -62,7 +62,7 @@ export function KNav({ signed, signLabel, onSign, teamBar }: { signed: boolean; 
             <a key={h} href={h} onClick={() => setMenu(false)} style={{ minHeight: 48, padding: '0 14px', borderRadius: 14, display: 'flex', alignItems: 'center', fontSize: 16, fontWeight: 600, textDecoration: 'none', background: on === l ? '#ECEAF8' : 'transparent' }}>{l}</a>
           ))}
           <button type="button" onClick={() => { setMenu(false); onSign(); }} style={{ minHeight: 48, borderRadius: 14, border: '1px solid var(--line)', background: '#FFFFFF', font: 'inherit', fontSize: 16, fontWeight: 600, cursor: 'pointer' }}>{signLabel}</button>
-          <a href={APPLY_URL} target="_blank" rel="noopener" onClick={() => setMenu(false)} style={{ minHeight: 48, borderRadius: 14, background: '#16132A', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 600, textDecoration: 'none' }}>Apply for an audit</a>
+          <a href={APPLY_URL} onClick={() => setMenu(false)} style={{ minHeight: 48, borderRadius: 14, background: '#16132A', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 600, textDecoration: 'none' }}>Apply for an audit</a>
         </div>
       )}
       {teamBar && <div style={{ pointerEvents: 'auto', marginTop: 8 }}>{teamBar}</div>}
@@ -129,7 +129,7 @@ export function KHero({ rows }: { rows: Row[] }) {
               {rows.length} detailed audits across MSMEs in Gujarat, Rajasthan and Daman. {T.in} of the {T.rn} recommended measures are implemented, saving {cr(T.ii)} and {indN(T.ic)} tonnes of CO₂ a year.
             </p>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <a className="btnd lg light" href={APPLY_URL} target="_blank" rel="noopener">Apply for an audit<Dot /></a>
+              <a className="btnd lg light" href={APPLY_URL}>Apply for an audit<Dot /></a>
               <a className="pill pglass" href="#audits" style={{ height: 52, padding: '0 24px', fontSize: 16 }}>Explore all audits</a>
             </div>
           </div>

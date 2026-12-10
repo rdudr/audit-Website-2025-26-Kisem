@@ -103,7 +103,7 @@ export default function HeroSection({ rows }: { rows: Row[] }) {
               <Headline size={L.h1} />
               <p style={{ margin: 0, maxWidth: 600, fontSize: L.lede, lineHeight: 1.6, color: '#DDDAE6' }}>{rows.length} detailed audits across MSMEs in {where}. {f.done} of the {f.rn} recommended measures are implemented, saving {cr(f.ii)} and {Math.round(f.ic).toLocaleString('en-IN')} tonnes of CO₂ a year.</p>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <a className="rd-white" href={APPLY_URL} target="_blank" rel="noopener" style={{ height: 52, padding: '0 22px', borderRadius: 14, background: '#FFFFFF', color: '#0F0D1A', textDecoration: 'none', fontSize: 15, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 10, boxShadow: '0 12px 30px -12px rgba(167,150,255,.7)' }}>Apply for an audit
+                <a className="rd-white" href={APPLY_URL} style={{ height: 52, padding: '0 22px', borderRadius: 14, background: '#FFFFFF', color: '#0F0D1A', textDecoration: 'none', fontSize: 15, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 10, boxShadow: '0 12px 30px -12px rgba(167,150,255,.7)' }}>Apply for an audit
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ARROW} /></svg></a>
                 <a className="rd-glass" href="#audits" style={{ height: 52, padding: '0 22px', borderRadius: 14, border: '1px solid rgba(255,255,255,.3)', background: 'rgba(255,255,255,.06)', color: '#FFFFFF', textDecoration: 'none', fontSize: 15, fontWeight: 600, display: 'inline-flex', alignItems: 'center' }}>Explore all audits</a>
               </div>

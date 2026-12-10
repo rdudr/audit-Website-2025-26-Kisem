@@ -125,7 +125,7 @@ export function Hero({ rows }: { rows: Row[] }) {
             {rows.length} detailed audits. {inr(T.ri)} of annual savings identified, {inr(T.ii)} already achieved. {ind(T.rc)} tonnes a year of CO₂ reduction potential, across MSMEs in Gujarat, Rajasthan and Daman.
           </p>
           <div className="hero-btns">
-            <a className="btnw hero-apply" href={APPLY_URL} target="_blank" rel="noopener">Apply for an audit<Icon d={PATHS.arrow} size={17} width={2.2} /></a>
+            <a className="btnw hero-apply" href={APPLY_URL}>Apply for an audit<Icon d={PATHS.arrow} size={17} width={2.2} /></a>
             <a className="hero-glassbtn" href="#audits">Explore all audits</a>
           </div>
         </div>
@@ -541,7 +541,7 @@ export function Contact({ session }: { session: Session | null }) {
           <h2 className="h2" style={{ textWrap: 'balance' }}>Find out what your plant could save</h2>
           <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: '#DDDAE6' }}>MSME units can apply for an energy assessment by the IIT Gandhinagar team, funded under Kotak Mahindra Bank's CSR programme.</p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <a className="btnw" href={APPLY_URL} target="_blank" rel="noopener" style={{ height: 50, padding: '0 22px', borderRadius: 14, background: '#FFFFFF', color: '#000000', textDecoration: 'none', fontSize: 15, fontWeight: 600, display: 'flex', alignItems: 'center' }}>Apply for an audit</a>
+            <a className="btnw" href={APPLY_URL} style={{ height: 50, padding: '0 22px', borderRadius: 14, background: '#FFFFFF', color: '#000000', textDecoration: 'none', fontSize: 15, fontWeight: 600, display: 'flex', alignItems: 'center' }}>Apply for an audit</a>
             {session && <ReportButton session={session} />}
           </div>
         </div>

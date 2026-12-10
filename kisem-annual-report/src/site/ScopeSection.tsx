@@ -296,7 +296,7 @@ export default function ScopeSection({ rows }: { rows: Row[] }) {
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <a href="#instruments" className="rd-ghost" style={{ height: 48, padding: '0 18px', borderRadius: 14, border: '1px solid #D4D2DE', background: '#FFFFFF', color: '#0F0D1A', textDecoration: 'none', fontSize: 15, fontWeight: 600, display: 'inline-flex', alignItems: 'center' }}>See the instruments</a>
-            <a href={APPLY_URL} target="_blank" rel="noopener" className="rd-cta" style={{ height: 48, padding: '0 20px', borderRadius: 14, background: '#2B2644', color: '#FFFFFF', textDecoration: 'none', fontSize: 15, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 10 }}>Apply for an audit<Svg d={I.arrow} size={16} /></a>
+            <a href={APPLY_URL} className="rd-cta" style={{ height: 48, padding: '0 20px', borderRadius: 14, background: '#2B2644', color: '#FFFFFF', textDecoration: 'none', fontSize: 15, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 10 }}>Apply for an audit<Svg d={I.arrow} size={16} /></a>
           </div>
         </div>
         <p style={{ margin: '-24px 0 0', fontSize: 12, lineHeight: 1.5, color: '#6B6880' }}>The tour shows a typical audited plant; losses and measures are the usual ones checked at each stop. Figures are totals across all KISEM audits. Photos from KISEM audits on site.</p>
